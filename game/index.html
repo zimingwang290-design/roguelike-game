@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clockwork Garden</title>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Background Effects -->
+        <div id="bg-glow"></div>
+        <div id="particles-container"></div>
+
+        <!-- HUD -->
+        <header id="hud" class="hidden">
+            <div class="hud-item" id="hud-hp">❤️ HP: 50/50</div>
+            <div class="hud-item" id="hud-gold">💰 Gold: 100</div>
+            <div class="hud-item" id="hud-floor">🌱 Row: 1</div>
+            <div class="hud-item" id="hud-deck-btn">🎴 Deck: 10</div>
+            <div id="hud-relics"></div>
+            <div id="hud-controls">
+                <button id="mute-btn" title="Toggle Mute (M)">🔊</button>
+            </div>
+        </header>
+
+        <!-- Screens -->
+        <main id="screens">
+            <!-- Title Screen -->
+            <section id="screen-title" class="screen">
+                <div class="glass-panel center-panel">
+                    <div class="title-art">🌿🤖🌸</div>
+                    <h1 class="glitch" data-text="Clockwork Garden">Clockwork Garden</h1>
+                    <p class="subtitle">A roguelike deckbuilder in a sky greenhouse — prune the pest machines, grow your deck, face the Elder Bramble.</p>
+                    <div class="menu-buttons">
+                        <button id="start-btn" class="primary-btn">Start Run</button>
+                        <button id="how-to-btn" class="secondary-btn">How to Play</button>
+                    </div>
+                    <div class="title-feats"><span>🃏 24+ cards</span><span>🗺️ Branching map</span><span>⚙️ Relics</span><span>👹 Boss fight</span></div>
+                </div>
+            </section>
+
+            <!-- Map Screen -->
+            <section id="screen-map" class="screen hidden">
+                <div class="map-container">
+                    <svg id="map-svg"></svg>
+                    <div id="map-nodes"></div>
+                </div>
+            </section>
+
+            <!-- Combat Screen -->
+            <section id="screen-combat" class="screen hidden">
+                <div id="combat-area">
+                    <div id="enemies-row"></div>
+                    <div id="player-area">
+                        <div id="player-sprite">🤖</div>
+                        <div id="player-stats">
+                            <div class="stat-bar hp-bar"><div id="player-hp-fill" class="hp-fill"></div><span id="player-hp-text">50/50</span></div>
+                            <div id="player-block" class="block-icon hidden">0</div>
+                            <div id="player-statuses"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="hand-area">
+                    <div id="hand"></div>
+                </div>
+                <div id="combat-ui">
+                    <div id="energy-orb">
+                        <span id="energy-text">3/3</span>
+                    </div>
+                    <div id="deck-piles">
+                        <div id="draw-pile" class="pile">📥 0</div>
+                        <button id="end-turn-btn" class="primary-btn">End Turn (E)</button>
+                        <div id="discard-pile" class="pile">📤 0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reward Screen -->
+            <section id="screen-reward" class="screen hidden">
+                <div class="glass-panel reward-panel">
+                    <h2 id="reward-title">Battle Victory!</h2>
+                    <div id="reward-items"></div>
+                    <button id="reward-continue-btn" class="primary-btn hidden">Back to Map</button>
+                </div>
+            </section>
+
+            <!-- Shop Screen -->
+            <section id="screen-shop" class="screen hidden">
+                <div class="glass-panel shop-panel">
+                    <h2>Sky Market</h2>
+                    <div id="shop-items"></div>
+                    <button id="shop-leave-btn" class="secondary-btn">Leave</button>
+                </div>
+            </section>
+
+            <!-- Rest Screen -->
+            <section id="screen-rest" class="screen hidden">
+                <div class="glass-panel center-panel">
+                    <h2>Garden Clearing</h2>
+                    <div class="rest-options">
+                        <button id="rest-heal-btn" class="primary-btn">Heal (30%)</button>
+                        <button id="rest-upgrade-btn" class="primary-btn">Forge (Upgrade Card)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Event Screen -->
+            <section id="screen-event" class="screen hidden">
+                <div class="glass-panel event-panel">
+                    <h2 id="event-title">Event</h2>
+                    <p id="event-text"></p>
+                    <div id="event-choices"></div>
+                </div>
+            </section>
+
+            <!-- GameOver Screen -->
+            <section id="screen-gameover" class="screen hidden">
+                <div class="glass-panel center-panel">
+                    <h1 id="gameover-title">Victory!</h1>
+                    <div id="run-stats"></div>
+                    <button id="restart-btn" class="primary-btn">New Run</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="modal-container" class="hidden">
+            <div id="modal-content" class="glass-panel">
+                <header>
+                    <h2 id="modal-title">Your Deck</h2>
+                    <button id="modal-close">✕</button>
+                </header>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- Floaties -->
+        <div id="floaty-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="src/data.js"></script>
+    <script src="src/game.js"></script>
+</body>
+</html>
